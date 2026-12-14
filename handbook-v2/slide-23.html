@@ -3,31 +3,60 @@
 <title>4.2 Operations Console — Module Map</title>
 <link rel="stylesheet" href="assets/page.css">
 <style>
- .map { position:relative; height:100%; }
- .root { position:absolute; left:18px; top:16px; display:inline-flex; align-items:center;
-   gap:8px; background:#1C62E2; color:#fff; border-radius:999px; padding:8px 17px;
-   font-size:13px; font-weight:800; letter-spacing:.01em;
-   box-shadow:0 10px 22px -12px rgba(28,98,226,.8); }
- .root img { width:18px; height:18px; border-radius:50%; }
-
- i.spine, i.rail, i.drop { position:absolute; background:#C7D6EE; }
- i.spine, i.drop { width:2px; }
- i.rail { height:2px; }
-
- .card { position:absolute; border-radius:13px; background:#FBFCFE; border:1px solid #E7EDF7;
-   padding:13px 16px 14px; box-shadow:0 12px 26px -20px rgba(20,40,90,.5); }
- .ch { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
- .ch .ci { flex:none; width:30px; height:30px; border-radius:9px; background:#EAF0FE;
-   display:flex; align-items:center; justify-content:center; }
- .ch .ci svg { width:17px; height:17px; }
- .ch b { font-size:16px; font-weight:800; color:#101A45; letter-spacing:-.01em; }
- .it { display:flex; align-items:center; gap:9px; font-size:11.5px; color:#4A5468;
-   padding:2.5px 0; }
- .it .pg { flex:none; min-width:34px; text-align:center; background:#1C62E2; color:#fff;
-   border-radius:5px; padding:2.5px 6px; font-size:10px; font-weight:800;
-   font-variant-numeric:tabular-nums; }
- .it .nb { flex:none; background:#EDF0F5; color:#9AA6C0; border-radius:5px; padding:2.5px 7px;
-   font-size:9px; font-weight:800; white-space:nowrap; }
+ .module-map { display:block; }
+ .map-root {
+   display:flex; align-items:center; gap:8px; width:max-content; min-height:34px;
+   padding:0 14px; border-radius:18px; background:#1C62E2; color:#fff;
+   font-size:14px; font-weight:800;
+ }
+ .map-root img { display:block; width:19px; height:19px; border-radius:50%; }
+ .module-row {
+   --column-gap:18px;
+   position:relative; display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+   align-items:start; column-gap:var(--column-gap);
+   margin-left:42px; padding:24px 0 14px;
+ }
+ .module-row:last-child { padding-bottom:0; }
+ .module-row::before, .module-row::after, .module-card::before {
+   content:""; position:absolute; background:#C7D6EE; pointer-events:none;
+ }
+ .module-row::before {
+   top:12px; left:-24px;
+   right:calc((100% - 2 * var(--column-gap)) / 3 - 26px);
+   height:2px;
+ }
+ .module-row::after { top:0; bottom:0; left:-24px; width:2px; }
+ .module-row:last-child::after { bottom:auto; height:14px; }
+ .module-card {
+   position:relative; min-width:0; padding:10px 12px;
+   border:1px solid #E2EAF6; border-radius:12px; background:#FBFCFE;
+   box-shadow:0 10px 22px -18px rgba(20,40,90,.32);
+ }
+ .module-card::before { top:-13px; left:23px; width:2px; height:13px; }
+ .module-card h2 {
+   display:flex; align-items:center; gap:9px; margin-bottom:6px;
+   color:#101A45; font-size:17px; line-height:22px; font-weight:800;
+ }
+ .module-code {
+   display:grid; place-items:center; min-width:36px; height:28px; flex:none;
+   border-radius:7px; background:#EAF0FE; color:#215CCC;
+   font-size:13px; font-weight:800; font-variant-numeric:tabular-nums;
+ }
+ .module-topics { list-style:none; }
+ .module-topics li+li { border-top:1px solid #E7EDF7; }
+ .module-topics a {
+   display:grid; grid-template-columns:25px 43px minmax(0,1fr);
+   align-items:center; gap:8px; min-height:29px; padding:4px 6px;
+   border-radius:5px; color:#243656; font-size:14px; line-height:19px; text-decoration:none;
+ }
+ .module-topics a:hover { background:#EAF2FF; color:#164494; }
+ .module-topics a:focus-visible { outline:2px solid #1C62E2; outline-offset:-2px; }
+ .map-page {
+   border-radius:4px; background:#E8F0FD; color:#215CCC; text-align:center;
+   font-size:12px; line-height:17px; font-weight:800; font-variant-numeric:tabular-nums;
+ }
+ .topic-code { color:#526985; font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; }
+ .topic-note { margin:2px 6px 5px 90px; color:#526985; font-size:11.5px; line-height:16px; }
 </style></head><body>
 
 <div class="bg-top"></div><div class="wave1"></div><div class="wave2"></div>
@@ -35,71 +64,71 @@
  <div class="titleband"></div><div class="headrule"></div>
  <div class="logo"><img src="assets/jobabc_icon.png" alt=""></div>
  <div class="title"><span class="num">4.2</span>Operations Console — Module Map</div>
- <div class="lead">The console's actual sidebar, top to bottom — every module covering every part
-  of daily operations. Blue chips are the pages that follow; grey ones are planned but not built yet.</div>
+ <div class="lead">Select a topic to open its handbook page.</div>
 
- <div class="wrap lead-on">
-  <div class="map">
-   <div class="root"><img src="assets/logo.png" alt="">Job Koala Admin</div>
-   <i class="drop" style="left:90px;top:72px;height:16px"></i><i class="drop" style="left:403px;top:72px;height:16px"></i><i class="drop" style="left:716px;top:72px;height:16px"></i><i class="drop" style="left:1029px;top:72px;height:16px"></i><i class="drop" style="left:90px;top:276px;height:16px"></i><i class="drop" style="left:403px;top:276px;height:16px"></i><i class="drop" style="left:716px;top:276px;height:16px"></i><i class="drop" style="left:1029px;top:276px;height:16px"></i><i class="drop" style="left:90px;top:416px;height:16px"></i><i class="drop" style="left:403px;top:416px;height:16px"></i><i class="drop" style="left:716px;top:416px;height:16px"></i><i class="rail" style="left:18px;top:72px;width:1011px"></i><i class="rail" style="left:18px;top:276px;width:1011px"></i><i class="rail" style="left:18px;top:416px;width:698px"></i><i class="spine" style="left:18px;top:52px;height:364px"></i>
-
-  <div class="card" style="left:56px;top:88px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/></svg></span>
-    <b>Dashboard</b></div>
-   <div class="it"><span class="pg">4.3</span>Key metrics & overview</div>
+ <nav class="wrap lead-on module-map" aria-label="Operations console modules">
+  <div class="map-root"><img src="assets/logo.png" alt="">Job Koala Admin</div>
+  <div class="module-row">
+   <section class="module-card" aria-labelledby="module-4-4">
+    <h2 id="module-4-4"><span class="module-code">4.4</span> Console Administration</h2>
+    <ul class="module-topics">
+     <li><a href="book.html#p24" target="_parent"><span class="map-page">22</span><span class="topic-code">4.4.1</span><span>Dashboard Overview</span></a></li>
+     <li><a href="book.html#p25" target="_parent"><span class="map-page">23</span><span class="topic-code">4.4.2</span><span>Administrator Management</span></a></li>
+     <li><a href="book.html#p26" target="_parent"><span class="map-page">24</span><span class="topic-code">4.4.3</span><span>Roles &amp; Permissions</span></a></li>
+     <li><a href="book.html#p28" target="_parent"><span class="map-page">25</span><span class="topic-code">4.4.4</span><span>Operation Logs</span></a></li>
+    </ul>
+   </section>
+   <section class="module-card" aria-labelledby="module-4-5">
+    <h2 id="module-4-5"><span class="module-code">4.5</span> Accounts &amp; Verification</h2>
+    <ul class="module-topics">
+     <li><a href="book.html#p35" target="_parent"><span class="map-page">26</span><span class="topic-code">4.5.1</span><span>User Management</span></a></li>
+     <li><a href="book.html#p40" target="_parent"><span class="map-page">27</span><span class="topic-code">4.5.2</span><span>Verification Review</span></a></li>
+     <li><a href="book.html#p42" target="_parent"><span class="map-page">28</span><span class="topic-code">4.5.3</span><span>Notification Templates</span></a></li>
+    </ul>
+   </section>
+   <section class="module-card" aria-labelledby="module-4-6">
+    <h2 id="module-4-6"><span class="module-code">4.6</span> Recruitment</h2>
+    <ul class="module-topics">
+     <li><a href="book.html#p31" target="_parent"><span class="map-page">29</span><span class="topic-code">4.6.1</span><span>Job Listing Management</span></a></li>
+     <li><a href="book.html#p33" target="_parent"><span class="map-page">30</span><span class="topic-code">4.6.2</span><span>Visa Types &amp; Sponsorship</span></a></li>
+     <li><a href="book.html#p34" target="_parent"><span class="map-page">31</span><span class="topic-code">4.6.3</span><span>Job Categories</span></a></li>
+     <li><a href="book.html#p32" target="_parent"><span class="map-page">32</span><span class="topic-code">4.6.4</span><span>Resume Management</span></a></li>
+     <li><a href="book.html#p29" target="_parent"><span class="map-page">33</span><span class="topic-code">4.6.5</span><span>Regions</span></a></li>
+     <li><a href="book.html#p30" target="_parent"><span class="map-page">34</span><span class="topic-code">4.6.6</span><span>Education Levels</span></a></li>
+    </ul>
+   </section>
   </div>
-  <div class="card" style="left:369px;top:88px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>
-    <b>System</b></div>
-   <div class="it"><span class="pg">4.4</span>Administrators</div><div class="it"><span class="pg">4.5</span>Roles &amp; Permissions (RBAC)</div><div class="it"><span class="pg">4.6</span>Basic Info configuration</div><div class="it"><span class="pg">4.7</span>Logs</div><div class="it"><span class="pg">4.8</span>Regions</div><div class="it"><span class="pg">4.9</span>Education Types</div>
+  <div class="module-row">
+   <section class="module-card" aria-labelledby="module-4-7">
+    <h2 id="module-4-7"><span class="module-code">4.7</span> Support, Boosts &amp; Orders</h2>
+    <ul class="module-topics">
+     <li><a href="book.html#p27" target="_parent"><span class="map-page">35</span><span class="topic-code">4.7.1</span><span>Basic Info · Support Contacts &amp; Free Boosts</span></a></li>
+     <li><a href="book.html#p36" target="_parent"><span class="map-page">36</span><span class="topic-code">4.7.2</span><span>Order Management</span></a></li>
+     <li><a href="book.html#p37" target="_parent"><span class="map-page">37</span><span class="topic-code">4.7.3</span><span>Boost Plan Management</span></a></li>
+    </ul>
+   </section>
+   <section class="module-card" aria-labelledby="module-4-8">
+    <h2 id="module-4-8"><span class="module-code">4.8</span> App Content</h2>
+    <ul class="module-topics">
+     <li>
+      <a href="book.html#p38" target="_parent"><span class="map-page">38</span><span class="topic-code">4.8.1</span><span>Home Banners</span></a>
+      <p class="topic-note">Region and category filters are planned.</p>
+     </li>
+     <li><a href="book.html#p39" target="_parent"><span class="map-page">39</span><span class="topic-code">4.8.2</span><span>Comment Management</span></a></li>
+     <li><a href="book.html#p41" target="_parent"><span class="map-page">40</span><span class="topic-code">4.8.3</span><span>FAQ</span></a></li>
+     <li><a href="book.html#p43" target="_parent"><span class="map-page">41</span><span class="topic-code">4.8.4</span><span>Privacy Policy</span></a></li>
+     <li><a href="book.html#p44" target="_parent"><span class="map-page">42</span><span class="topic-code">4.8.5</span><span>User Agreement</span></a></li>
+    </ul>
+   </section>
+   <section class="module-card" aria-labelledby="module-4-9">
+    <h2 id="module-4-9"><span class="module-code">4.9</span> Advisers</h2>
+    <ul class="module-topics">
+     <li><a href="book.html#p48" target="_parent"><span class="map-page">43</span><span class="topic-code">4.9.1</span><span>Adviser Management</span></a></li>
+     <li><a href="book.html#p49" target="_parent"><span class="map-page">44</span><span class="topic-code">4.9.2</span><span>Adviser Payment Configuration</span></a></li>
+    </ul>
+   </section>
   </div>
-  <div class="card" style="left:682px;top:88px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/></svg></span>
-    <b>Jobs</b></div>
-   <div class="it"><span class="pg">4.10</span>Job listings</div><div class="it"><span class="pg">4.11</span>Resume management</div><div class="it"><span class="pg">4.12</span>Industry categories</div>
-  </div>
-  <div class="card" style="left:995px;top:88px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span>
-    <b>Users</b></div>
-   <div class="it"><span class="pg">4.13</span>User accounts & edit</div>
-  </div>
-  <div class="card" style="left:56px;top:292px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/><path d="M2.5 4h2.6l2.4 11h10L20 7H6"/></svg></span>
-    <b>Orders</b></div>
-   <div class="it"><span class="pg">4.14</span>Order list & payment records</div>
-  </div>
-  <div class="card" style="left:369px;top:292px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="1.6"/><path d="M3 13h18M12 9v11"/><path d="M12 9c-3.5 0-5-1-5-2.6S8.5 4 9.6 4.7 12 9 12 9zm0 0c3.5 0 5-1 5-2.6S15.5 4 14.4 4.7 12 9 12 9z"/></svg></span>
-    <b>Promotion Plans</b></div>
-   <div class="it"><span class="pg">4.15</span>Plan, pricing & boosted visibility</div>
-  </div>
-  <div class="card" style="left:682px;top:292px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M4 17l4.8-4.4 3.4 3 3-2.6L20 17"/></svg></span>
-    <b>Home Banners</b></div>
-   <div class="it"><span class="pg">4.16</span>Homepage banner management</div><div class="it"><span class="nb">Not yet built</span>Region & category filters</div>
-  </div>
-  <div class="card" style="left:995px;top:292px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z"/></svg></span>
-    <b>Comments</b></div>
-   <div class="it"><span class="pg">4.17</span>Moderate job post comments</div>
-  </div>
-  <div class="card" style="left:56px;top:432px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span>
-    <b>Content</b></div>
-   <div class="it"><span class="pg">4.18</span>FAQ</div><div class="it"><span class="pg">4.20</span>Privacy Policy</div><div class="it"><span class="pg">4.21</span>User Agreement</div><div class="it"><span class="pg">4.19</span>Notification templates</div>
-  </div>
-  <div class="card" style="left:369px;top:432px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h7M7 17h4"/></svg></span>
-    <b>Assessment</b></div>
-   <div class="it"><span class="nb">Not yet built</span>Form templates & AI Config</div><div class="it"><span class="nb">Not yet built</span>Submissions</div>
-  </div>
-  <div class="card" style="left:682px;top:432px;width:295px">
-   <div class="ch"><span class="ci"><svg class="st" viewBox="0 0 24 24"><path d="M3 5h13v9H8l-5 4V5z"/><path d="M18 9h3v10l-3-2.6"/></svg></span>
-    <b>Consultant Mgmt</b></div>
-   <div class="it"><span class="pg">4.24</span>Consultant profiles & content</div>
-  </div>
-  </div>
- </div>
+ </nav>
 
  <div class="footer">JobABC</div>
 </div>
